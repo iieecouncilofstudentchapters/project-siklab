@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project SIKLAB | Sharing the Joy of the Holidays</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--deep:#071b3a;--forest:#12489a;--green:#2f86ee;--gold:#f5c451;--red:#c8102e;--ice:#bfe6ff;--paper:#f3f8fd;--ink:#11213a;--mute:#566a85;--line:#d9e5f2}
+*{box-sizing:border-box;font-family:"Poppins",system-ui,sans-serif}
+button,input,select,textarea{font:inherit}
+html{scroll-behavior:smooth}
+body{margin:0;font:17px/1.7 "Poppins",system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+h1,h2,.serif{font-family:"Poppins",system-ui,sans-serif;font-weight:800;line-height:1.15;letter-spacing:-.02em;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ice);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(243,248,253,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Poppins",system-ui,sans-serif;font-weight:800;font-size:26px;color:var(--deep)}
+.brand svg{width:36px;height:36px}
+.links{display:flex;align-items:center;gap:26px}
+.links a{text-decoration:none;font-weight:500;color:var(--forest)}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--green);color:#fff!important;font-weight:600;border-radius:999px;padding:12px 24px;border:0;font:600 17px "Poppins",sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 8px 20px rgba(47,134,238,.4)}
+.pill:hover{background:#4a98f5}
+.pill.ghost{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.35);box-shadow:none}
+.pill.gold{background:var(--gold);color:var(--deep)!important;box-shadow:none}
+/* hero */
+.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(900px 500px at 85% 15%,#2a6fd0 0%,transparent 60%),linear-gradient(165deg,#164c9c 0%,var(--deep) 78%);padding:72px 0 88px}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.25fr .85fr;gap:48px;align-items:center}
+.hero::after{content:"";position:absolute;right:-120px;top:-140px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(220,240,255,.55) 0%,rgba(191,230,255,.15) 45%,transparent 70%);z-index:0;pointer-events:none}
+.snow{position:absolute;inset:0;z-index:1;pointer-events:none}
+.snow i{position:absolute;top:-10px;border-radius:50%;background:#fff;opacity:.55;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(105vh)}}
+.sign{display:inline-block;background:var(--gold);color:var(--deep);font-family:"Poppins",system-ui,sans-serif;font-weight:800;font-size:22px;padding:4px 16px;border-radius:6px;transform:rotate(-3deg);margin-bottom:18px;border:3px solid var(--deep);outline:3px solid var(--gold)}
+.hero h1{font-size:clamp(32px,5.2vw,54px)}
+.hero p.sub{font-size:18px;color:#d4e4f7;max-width:30em;margin:22px 0 32px}
+.btns{display:flex;flex-wrap:wrap;gap:14px}
+.card-g{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:26px;padding:32px;backdrop-filter:blur(4px)}
+.tag{display:inline-block;background:rgba(191,230,255,.16);color:var(--ice);border:1px solid rgba(191,230,255,.5);border-radius:999px;padding:3px 16px;font-weight:600;font-size:15px}
+.raised{font-family:"Poppins",system-ui,sans-serif;font-weight:800;font-size:44px;margin:14px 0 0;line-height:1.1}
+.card-g .of{color:#cfe0f5;margin:0}
+.bar{height:12px;background:rgba(255,255,255,.2);border-radius:6px;overflow:hidden;margin:18px 0}
+.bar i{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,var(--green),var(--ice));transition:width .9s ease}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border-top:1px solid rgba(255,255,255,.2);padding-top:18px}
+.stats b{display:block;font-size:22px}
+.stats span{font-size:14px;color:#cfe0f5;line-height:1.3;display:block}
+/* sections */
+section{padding:72px 0;scroll-margin-top:88px}
+#top{scroll-margin-top:88px}
+h2{font-size:clamp(26px,4vw,36px);color:var(--deep);margin-bottom:20px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.lead{font-size:19px}
+.pack{background:#fff;border:1px solid var(--line);border-radius:22px;padding:10px 28px;box-shadow:0 14px 34px rgba(7,27,58,.1)}
+.pack ul{list-style:none;margin:0;padding:0}
+.pack li{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px dashed var(--line)}
+.pack li b{font-weight:600}
+.pack .total{border-top:2px solid var(--green);border-bottom:0;font-weight:600;font-size:21px;margin-top:4px;color:var(--forest)}
+.note{font-size:15px;color:var(--mute);margin-top:14px}
+.give{background:linear-gradient(165deg,#164c9c,var(--deep));color:#fff;position:relative;overflow:hidden}
+.give h2{color:#fff}
+.tiers{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 30px;padding:0;list-style:none}
+.tiers li{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:6px 18px;font-size:16px}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.step{background:#fff;color:var(--ink);border-radius:22px;padding:28px}
+.step h3{margin:0 0 10px;font-family:"Poppins",system-ui,sans-serif;font-weight:800;font-size:23px;color:var(--deep)}
+.qr{display:grid;place-items:center;width:210px;height:210px;max-width:100%;border:2px dashed var(--mute);border-radius:16px;color:var(--mute);text-align:center;font-size:15px;padding:14px;margin:14px auto}
+.qr img{max-width:100%;max-height:100%}
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 4px}
+.tab{font:600 15px "Poppins",sans-serif;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--forest);cursor:pointer}
+.tab[aria-selected="true"]{background:var(--green);border-color:var(--green);color:#fff}
+.acct{font-weight:600;font-size:21px;margin:4px 0 0;text-align:center;overflow-wrap:anywhere}
+.mute{color:var(--mute);margin:0;text-align:center;overflow-wrap:anywhere}
+.copy{display:block;margin:12px auto 0;padding:9px 18px;font:500 15px "Poppins",sans-serif;background:var(--paper);border:1px solid var(--line);border-radius:999px;cursor:pointer}
+.where{background:#fff;border-top:1px solid var(--line)}
+footer{background:var(--deep);color:#aebfd6;padding:34px 0;font-size:15px;text-align:center}
+@media(max-width:820px){.hero .wrap,.two,.steps{grid-template-columns:1fr}.links a:not(.pill){display:none}.hero{padding:48px 0 60px}section{padding:52px 0}body{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.snow{display:none}.bar i{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Project SIKLAB home">
+      <svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="#2f86ee" stroke-width="3" stroke-linecap="round"><path d="M20 4v32M6.1 12l27.8 16M6.1 28l27.8-16"/><path stroke-width="2.4" d="M16 7l4 4 4-4M16 33l4-4 4 4M7 17l5.5 1.5L11 24M33 23l-5.5-1.5L29 16M7 23l5.5-1.5L11 16M33 17l-5.5 1.5L29 24"/></svg>
+      siklab
+    </a>
+    <div class="links">
+      <a href="#about">About</a>
+      <a href="#pack">What’s inside</a>
+      <a href="#where">Updates</a>
+      <a class="pill" href="#give">Give a pack</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="snow" id="snow" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <div class="sign">PARA PO!</div>
+      <h1>Share the joy of the holidays.</h1>
+      <p class="sub">Project SIKLAB brings people together to make the holidays brighter for 50 jeepney drivers and their families through a simple gift: a Media Noche pack to bring home and share.</p>
+      <div class="btns">
+        <a class="pill" href="#give">Give a pack →</a>
+        <a class="pill ghost" href="#about">Why we’re doing this</a>
+      </div>
+    </div>
+    <div class="card-g">
+      <span class="tag">Gift goal</span>
+      <p class="raised" id="raised">₱0</p>
+      <p class="of" id="goaltext">raised of ₱50,000 target</p>
+      <div class="bar" role="progressbar" aria-label="Fundraising progress" aria-valuemin="0" aria-valuemax="50000" aria-valuenow="0" id="barwrap"><i id="fill"></i></div>
+      <div class="stats">
+        <div><b id="packs">0 / 50</b><span>packs funded</span></div>
+        <div><b>₱1,000</b><span>feeds one driver’s family</span></div>
+        <div><b>100%</b><span>goes to the packs</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap two">
+    <div>
+      <h2>A little kindness can go a long way.</h2>
+      <p class="lead">The holidays are best shared. For many families, preparing a special meal and gathering around the table is a tradition filled with warmth, gratitude, and togetherness. Project SIKLAB hopes to help make that moment possible for 50 jeepney drivers and the families they support.</p>
+    </div>
+    <div>
+      <p>Project SIKLAB, or <b>Sparking Kindness, Illuminating Brighter Lives</b>, is a holiday giving initiative that turns generosity into something families can bring straight to their tables. Through donations and shared support, the project will prepare and distribute 50  Media Noche packs to jeepney drivers.</p>
+      <p>Each contribution, big or small, helps provide food for a family to enjoy together. More than the items inside each pack, SIKLAB is about recognizing the hard work of everyday people and reminding them that their community cares.</p>
+    </div>
+  </div>
+</section>
+
+<section id="pack" style="padding-top:0">
+  <div class="wrap two">
+    <div>
+      <h2>What goes into a pack</h2>
+      <p>Each  Media Noche pack is thoughtfully prepared with familiar holiday essentials that a family can share. Every pack also comes with a handwritten holiday message—a simple reminder that kindness is meant to be passed on.</p>
+      <p class="note">Prices are estimates and may shift a little by store.</p>
+    </div>
+    <div class="pack">
+      <ul>
+        <li><span><b>Spaghetti</b> noodles and sauce</span><span>₱160</span></li>
+        <li><span><b>Ham</b> or holiday hotdogs</span><span>₱230</span></li>
+        <li><span><b>Fruit cocktail</b> (large can)</span><span>₱120</span></li>
+        <li><span><b>Salad set:</b> macaroni, mayo, cream</span><span>₱150</span></li>
+        <li><span><b>Cheese</b></span><span>₱70</span></li>
+        <li><span><b>Bread</b> and sandwich spread</span><span>₱80</span></li>
+        <li><span><b>Drink</b> (1.5L)</span><span>₱80</span></li>
+        <li><span><b>Rice</b> (2 kg)</span><span>₱110</span></li>
+        <li class="total"><span>One pack</span><span>₱1,000</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="give" id="give">
+  <div class="wrap">
+    <h2>Be part of the giving</h2>
+    <ul class="tiers">
+      <li>₱250 · a quarter pack</li>
+      <li>₱500 · half a pack</li>
+      <li>₱1,000 · one full pack</li>
+      <li>Any amount helps</li>
+    </ul>
+    <div class="steps">
+      <div class="step">
+        <h3>Step 1. Send your gift</h3>
+        <div class="tabs" id="tabs" role="tablist" aria-label="Payment method"></div>
+        <div class="qr" id="qrbox"></div>
+        <p class="acct" id="acctname"></p>
+        <p class="mute" id="acctnum"></p>
+        <p class="mute" id="acctnote" style="font-size:15px"></p>
+        <button class="copy" id="copybtn" type="button">Copy number</button>
+      </div>
+      <div class="step">
+        <h3>Step 2. Log your gift</h3>
+        <p>After sending your contribution, submit your receipt through the donor form. You may include your name or remain anonymous, and leave a short holiday message for the beneficiaries.</p>
+        <a class="pill" href="#" id="formlink" target="_blank" rel="noopener">Open the donor form</a>
+        <p class="note">Takes about a minute.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="where" id="where">
+  <div class="wrap two">
+    <div>
+      <h2>Every contribution has a purpose.</h2>
+      <p>All donations collected through Project SIKLAB will go toward preparing the 50  Media Noche packs. We are committed to handling every contribution responsibly. Updates, documentation, and highlights from the distribution will be shared here.</p>
+    </div>
+    <div>
+      <p><b>Give-away:</b> <span id="when">[Date and place]</span></p>
+      <p><b>Email us:</b> <a id="contact" href="mailto:iiee.councilofstudentchapters@gmail.com">iiee.councilofstudentchapters@gmail.com</a></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Project SIKLAB · IIEE Council of Student Chapters<br>Sharing kindness. Illuminating brighter lives.<br><b>Happy Holidays, at maraming salamat po!</b></div>
+</footer>
+
+<script>
+/* Edit these values as the drive goes on */
+var CONFIG = {
+  raised: 0,
+  goal: 50000,
+  packPrice: 1000,
+  /* Add, remove, or reorder payment options here. qr = file name of the QR image in the same folder, or "" for none */
+  accounts: [
+    { method: "GCash",     accountName: "KYLA MAE GUINSON", accountNumber: "09502347055",   qr: "GCash.png", note: "" },
+    { method: "Maribank",  accountName: "KYLA MAE GUINSON", accountNumber: "14705758550", qr: "Maribank.png", note: "" },
+    { method: "PNB", accountName: "IIEE", accountNumber: "105470002698", qr: "", note: "PNB · No QR code available. Please use the account details above." }
+  ],
+  formUrl: "https://forms.gle/4LZF4uEhgwd5CKhv5",
+  when: "December 30, 2026 · Cubao, Quezon City",
+  contact: "iiee.councilofstudentchapters@gmail.com"
+};
+function peso(n){return "₱" + n.toLocaleString("en-PH");}
+(function(){
+  var c = CONFIG, pct = Math.min(100, Math.round(c.raised / c.goal * 100)), $ = function(i){return document.getElementById(i);};
+  $("raised").textContent = peso(c.raised);
+  $("goaltext").textContent = "raised of " + peso(c.goal) + " target";
+  $("packs").textContent = Math.floor(c.raised / c.packPrice) + " / " + Math.round(c.goal / c.packPrice);
+  $("barwrap").setAttribute("aria-valuenow", c.raised);
+  $("formlink").href = c.formUrl;
+  $("when").textContent = c.when;
+  $("contact").textContent = c.contact;
+  $("contact").href = "mailto:" + c.contact;
+  setTimeout(function(){$("fill").style.width = pct + "%";}, 150);
+  var cur = 0, tabs = $("tabs");
+  function show(i){
+    cur = i; var a = c.accounts[i];
+    Array.prototype.forEach.call(tabs.children, function(t, k){ t.setAttribute("aria-selected", k === i ? "true" : "false"); });
+    var q = $("qrbox"); q.textContent = "";
+    if (a.qr) { var im = document.createElement("img"); im.src = a.qr; im.alt = a.method + " QR code"; q.appendChild(im); }
+    else { q.textContent = a.method === "PNB" ? "No QR code available for this account. Please use the PNB account details below." : "QR code not available. Please use the account details below."; }
+    $("acctname").textContent = a.accountName;
+    $("acctnum").textContent = a.accountNumber;
+    $("acctnote").textContent = a.note || "";
+    $("copybtn").textContent = "Copy number";
+  }
+  c.accounts.forEach(function(a, i){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "tab"; b.setAttribute("role", "tab"); b.textContent = a.method;
+    b.addEventListener("click", function(){ show(i); });
+    tabs.appendChild(b);
+  });
+  show(0);
+  $("copybtn").addEventListener("click", function(){
+    var b = this, n = c.accounts[cur].accountNumber;
+    try { navigator.clipboard.writeText(n).then(function(){ b.textContent = "Copied"; }); }
+    catch(e){ b.textContent = "Select and copy the number above"; }
+  });
+  var s = $("snow"), n = 36, i, d;
+  for(i=0;i<n;i++){
+    d = document.createElement("i");
+    var z = 2 + Math.random()*4;
+    d.style.cssText = "left:"+(Math.random()*100)+"%;width:"+z+"px;height:"+z+"px;animation-duration:"+(9+Math.random()*14)+"s;animation-delay:-"+(Math.random()*20)+"s;opacity:"+(.25+Math.random()*.5);
+    s.appendChild(d);
+  }
+})();
+</script>
+</body>
+</html>
